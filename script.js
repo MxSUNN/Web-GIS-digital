@@ -8,7 +8,7 @@ const map = L.map("map").setView(center, 16);
 // ==================================
 
 L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5pzc_1_061daffbcaebc5f68088afbf",
     {
         attribution: '&copy; OpenStreetMap &copy; CARTO',
         subdomains: "abcd",
@@ -415,6 +415,16 @@ function toggleLayer(checkboxId, layer) {
         return;
     }
 
+    if (checkbox.checked) {
+        if (!map.hasLayer(layer)) {
+            map.addLayer(layer);
+        }
+    } else {
+        if (map.hasLayer(layer)) {
+            map.removeLayer(layer);
+        }
+    }
+
     checkbox.addEventListener("change", function() {
         if (this.checked) {
             map.addLayer(layer);
@@ -423,15 +433,6 @@ function toggleLayer(checkboxId, layer) {
         }
     });
 }
-
-// Menghubungkan checkbox dengan layer
-toggleLayer("showStation", stationLayer);
-toggleLayer("showAngkot", angkotLayer);
-toggleLayer("showPickup", pickupLayer);
-toggleLayer("showWalk", walkLayer);
-toggleLayer("showRoute", routeLayer);
-toggleLayer("showOSM", osmLayer);
-
 
 
 // ==================================
@@ -541,7 +542,7 @@ function searchTransitLocation() {
 // ==================================
 
     // Masukkan API Key TomTom milik lu
-    const TOMTOM_API_KEY = "Lzq6i7eJFZRegZREGF28ZXEiHsVg9fUH";
+    const TOMTOM_API_KEY = "WzeSC3gFl18kdfqI1K1s6ptZkew0jwdb";
 
     // Layer lalu lintas
     const trafficLayer = L.tileLayer(
@@ -552,6 +553,15 @@ function searchTransitLocation() {
             attribution: '&copy; TomTom Traffic'
         }
     );
+
+    // Hubungkan semua checkbox setelah layer dibuat
+toggleLayer("showStation", stationLayer);
+toggleLayer("showAngkot", angkotLayer);
+toggleLayer("showPickup", pickupLayer);
+toggleLayer("showWalk", walkLayer);
+toggleLayer("showRoute", routeLayer);
+toggleLayer("showTraffic", trafficLayer);
+toggleLayer("showOSM", osmLayer);
 
     // Hubungkan checkbox
     toggleLayer("showTraffic", trafficLayer);
