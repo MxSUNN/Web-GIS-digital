@@ -1,4 +1,4 @@
-
+﻿
 const center = [-6.1764797, 106.6380466];
 
 const map = L.map("map").setView(center, 16);
@@ -68,16 +68,31 @@ fetch("data-lapangan.geojson")
             if (!targetLayer) return;
 
             const marker = L.geoJSON(feature, {
-                pointToLayer: function(feature, latlng) {
-                    return L.circleMarker(latlng, {
-                        radius: 8,
-                        color: markerColor,
-                        fillColor: markerColor,
-                        fillOpacity: 0.9,
-                        weight: 2
-                    });
-                }
-            });
+    pointToLayer: function(feature, latlng) {
+        const category = (feature.properties || {}).category || "default";
+
+        const icons = {
+            station: ["🚉", "station"],
+            angkot: ["🚐", "angkot"],
+            pickup: ["🛵", "pickup"],
+            dropoff: ["🛵", "pickup"],
+            pedestrian: ["🚶", "pedestrian"]
+        };
+
+        const config = icons[category] || ["📍", "default"];
+
+        return L.marker(latlng, {
+            icon: L.divIcon({
+                className: "transit-marker-wrapper",
+                html: `<span class="transit-marker transit-marker-${config[1]}">${config[0]}</span>`,
+                iconSize: [38, 38],
+                iconAnchor: [19, 19],
+                popupAnchor: [0, -18]
+            }),
+            title: (feature.properties || {}).name || "Lokasi"
+        });
+    }
+});
 
             marker.bindPopup(`
                 <b>${p.name}</b><br>
@@ -168,7 +183,9 @@ fetch("data-jalur.geojson")
                         ? "#3986cf"
                         : "#194d35",
                     weight: 5,
-                    opacity: 0.9
+                    opacity: 0.95,
+                    dashArray: p.category === "pedestrian" ? "1 10" : null,
+                    lineCap: "round",
                 },
 
                 // Popup dipasang langsung ke layer garis
@@ -394,7 +411,8 @@ fetch("data-transit.geojson")
     })
     .then(data => {
         osmLayer.addData(data);
-        osmLayer.addTo(map);
+        const osmCheckbox = document.getElementById("showOSM");
+        if (osmCheckbox && osmCheckbox.checked) osmLayer.addTo(map);
 
         console.log("Data OpenStreetMap berhasil dimuat!");
     })
@@ -563,8 +581,6 @@ toggleLayer("showRoute", routeLayer);
 toggleLayer("showTraffic", trafficLayer);
 toggleLayer("showOSM", osmLayer);
 
-    // Hubungkan checkbox
-    toggleLayer("showTraffic", trafficLayer);
 
     console.log("Traffic Monitoring siap digunakan.");
 
@@ -586,15 +602,40 @@ toggleLayer("showOSM", osmLayer);
             // Tutup semua popup
             map.closePopup();
 
+            const layerCheckboxes = [
+                ["showStation", stationLayer],
+                ["showAngkot", angkotLayer],
+                ["showPickup", pickupLayer],
+                ["showWalk", walkLayer],
+                ["showRoute", routeLayer],
+                ["showOSM", osmLayer],
+                ["showTraffic", trafficLayer]
+            ];
+
+            layerCheckboxes.forEach(function(item) {
+                const checkbox = document.getElementById(item[0]);
+                if (!checkbox) return;
+
+                if (checkbox.checked && !map.hasLayer(item[1])) {
+                    map.addLayer(item[1]);
+                } else if (!checkbox.checked && map.hasLayer(item[1])) {
+                    map.removeLayer(item[1]);
+                }
+            });
+
             // Kembalikan tampilan semua jalur
             Object.keys(pedestrianRoutes).forEach(function (id) {
                 pedestrianRoutes[id].layer.setStyle({
-                    color: "#64748b",
-                    weight: 4,
-                    opacity: 0.8
+                    color: "#3986cf",
+                    weight: 5,
+                    opacity: 0.95,
+                    dashArray: "1 10",
+                    lineCap: "round"
                 });
             });
 
             console.log("Tampilan peta berhasil direset.");
         });
     }
+
+

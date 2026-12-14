@@ -1,4 +1,4 @@
-
+﻿
 /* =====================================
    GLOBAL
 ===================================== */
@@ -854,3 +854,47 @@ body {
     border-color: #276849;
     color: white;
 }
+
+/* CUSTOM TRANSIT MARKERS */
+.transit-marker-wrapper {
+    background: transparent;
+    border: 0;
+}
+
+.transit-marker {
+    position: relative;
+    isolation: isolate;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+    background: transparent !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    color: white;
+}
+
+.transit-marker::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    background: var(--marker-bg, #53636b);
+    border: 2px solid white;
+    border-radius: 50% 50% 50% 12%;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 10px rgba(0,0,0,.38);
+    z-index: -1;
+}
+
+.transit-marker-station { --marker-bg: #245b43; }
+.transit-marker-angkot { --marker-bg: #b96b25; }
+.transit-marker-pickup { --marker-bg: #286da8; }
+.transit-marker-pedestrian { --marker-bg: #39865a; }
+.transit-marker-default { --marker-bg: #53636b; }
+
+
