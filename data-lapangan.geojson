@@ -1,0 +1,64 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ST-01",
+        "name": "Gerbang Stasiun Barat",
+        "category": "station",
+        "description": "Jalur keluar masuk penumpang KRL",
+        "verification": "needs_check"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.631763, -6.176455]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ST-02",
+        "name": "Gerbang Stasiun Timur",
+        "category": "station",
+        "description": "Jalur keluar masuk penumpang KRL",
+        "verification": "needs_check"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.632751, -6.176477]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "PU-01",
+        "name": "Titik Point Penjemputan Gojek",
+        "category": "pickup",
+        "mode": "Gojek",
+        "description": "Titik pick-up dan drop-off Gojek",
+        "verification": "needs_check"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.6328984, -6.176294]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "AK-01",
+        "name": "Tempat Perkumpulan Angkot",
+        "category": "angkot",
+        "mode": "Angkot",
+        "description": "Tempat angkot menunggu atau ngetem",
+        "verification": "needs_check"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [106.631871, -6.176416]
+      }
+    }
+  ]
+}

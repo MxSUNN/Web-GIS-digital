@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101916">
+
+    <title>Smart Transit Tangerang</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Proyek -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">ST</div>
+
+            <div class="brand-text">
+                <h1>SMART TRANSIT</h1>
+                <p>TANGERANG MOBILITY SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="header-info">
+            <div class="header-status">
+                <span class="status-dot"></span>
+                WEB GIS PROJECT
+            </div>
+
+            <div class="header-location">
+                <span>⌖</span>
+                Stasiun Tangerang
+            </div>
+        </div>
+    </header>
+
+    <!-- MAP AREA -->
+    <main class="map-stage">
+
+        <div id="map"></div>
+
+        <!-- FLOATING INFORMATION PANEL -->
+        <aside class="floating-panel">
+
+        <!-- PANEL HEADER -->
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">EXPLORE AREA</span>
+                <h2>Jelajahi Transit</h2>
+                <p>Informasi perpindahan moda transportasi.</p>
+
+                <button class="reset-map-button" id="resetMap">
+                    ↺ Reset Tampilan Peta
+                </button>
+            </div>
+
+            <div class="panel-icon">⌖</div>
+        </div>
+
+            <!-- AREA INFORMATION -->
+            <div class="area-card">
+                <div class="area-icon">🚉</div>
+
+                <div>
+                    <span class="card-label">AREA KAJIAN</span>
+                    <h3>Kawasan Stasiun Tangerang</h3>
+                    <p>Kota Tangerang, Banten</p>
+                </div>
+            </div>
+
+            <!-- SEARCH TRANSIT -->
+            <div class="search-section">
+                <span class="eyebrow">FIND YOUR TRANSIT</span>
+                <h3>Cari Titik Transportasi</h3>
+
+                <input
+                    type="text"
+                    id="transitSearch"
+                    placeholder="Cari stasiun, angkot, atau Gojek..."
+                >
+
+                <button class="transit-button" id="btnSearch">
+                    Cari Lokasi
+                </button>
+
+                <p id="searchResult"></p>
+            </div>
+
+          
+            <!-- TRANSIT INFORMATION -->
+            <div class="transit-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TRANSIT CONNECTION</span>
+                        <h3>Perpindahan Moda</h3>
+                    </div>
+                </div>
+
+                <!-- KRL KE ANGKOT -->
+                <div class="transit-option">
+                    <h3>🚆 KRL → 🚐 Angkot</h3>
+                    <p><strong>Asal:</strong> Gerbang Barat Stasiun</p>
+                    <p><strong>Tujuan:</strong> Titik Perkumpulan Angkot</p>
+                    <p><strong>Akses:</strong> Jalur pejalan kaki</p>
+
+                    <p class="route-distance" id="distanceAngkot">
+                        Menghitung jarak...
+                    </p>
+                    <p class="route-condition" id="conditionAngkot">
+                        Kondisi akses: Relatif mudah dijangkau.
+                    </p>
+
+                    <button class="transit-button" id="btnAngkot">
+                        Lihat Jalur Angkot →
+                    </button>
+                </div>
+
+                <!-- KRL KE GOJEK -->
+                <div class="transit-option">
+                    <h3>🚆 KRL → 🛵 Gojek</h3>
+                    <p><strong>Asal:</strong> Gerbang Timur Stasiun</p>
+                    <p><strong>Tujuan:</strong> Titik Pick-up Gojek</p>
+                    <p><strong>Akses:</strong> Jalur pejalan kaki</p>
+
+                    <p class="route-distance" id="distanceGojek">
+                        Menghitung jarak...
+                    </p>
+                    <p class="route-condition" id="conditionGojek">
+                        Kondisi akses: Perlu menyeberangi jalan.
+                    </p>
+
+                    <button class="transit-button" id="btnGojek">
+                        Lihat Jalur Gojek →
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- LAYER FILTER -->
+            <div class="filter-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MAP CONTROL</span>
+                        <h3>Layer Peta</h3>
+                    </div>
+
+                    <span class="layer-count">06 LAYERS</span>
+                </div>
+
+                <div class="layer-list">
+
+                    <label class="layer-item">
+                        <span class="layer-symbol station-symbol">S</span>
+                        <span class="layer-name">Titik Stasiun</span>
+                        <input type="checkbox" id="showStation" checked>
+                        <span class="custom-check"></span>
+                    </label>
+
+                    <label class="layer-item">
+                        <span class="layer-symbol angkot-symbol">A</span>
+                        <span class="layer-name">Titik Angkot</span>
+                        <input type="checkbox" id="showAngkot" checked>
+                        <span class="custom-check"></span>
+                    </label>
+
+                    <label class="layer-item">
+                        <span class="layer-symbol pickup-symbol">G</span>
+                        <span class="layer-name">Pick-up / Drop-off</span>
+                        <input type="checkbox" id="showPickup" checked>
+                        <span class="custom-check"></span>
+                    </label>
+
+                    <label class="layer-item">
+                        <span class="layer-symbol walk-symbol">P</span>
+                        <span class="layer-name">Jalur Pejalan Kaki</span>
+                        <input type="checkbox" id="showWalk" checked>
+                        <span class="custom-check"></span>
+                    </label>
+
+                    <label class="layer-item">
+                        <span class="layer-symbol route-symbol">↗</span>
+                        <span class="layer-name">Jalur Perpindahan Moda</span>
+                        <input type="checkbox" id="showRoute" checked>
+                        <span class="custom-check"></span>
+                    </label>
+
+                    <label class="layer-item">
+                        <span class="layer-symbol osm-symbol">M</span>
+                        <span class="layer-name">Data OpenStreetMap</span>
+                        <input type="checkbox" id="showOSM" checked>
+                        <span class="custom-check"></span>
+                    </label>
+                    
+                    <label class="layer-item">
+                        <span class="layer-symbol traffic-symbol">T</span>
+                        <span class="layer-name">Traffic Monitoring</span>
+                        <input type="checkbox" id="showTraffic">
+                        <span class="custom-check"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- MAP LEGEND -->
+            <div class="legend-section">
+
+                <span class="eyebrow">MAP LEGEND</span>
+
+                <div class="legend-list">
+
+                    <div class="legend-item">
+                        <span class="legend-dot station-dot"></span>
+                        Stasiun
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot angkot-dot"></span>
+                        Angkot
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot pickup-dot"></span>
+                        Gojek
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-line walk-line"></span>
+                        Pedestrian
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-line traffic-green"></span>
+                        Lalu Lintas Lancar
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-line traffic-yellow"></span>
+                        Lalu Lintas Sedang
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-line traffic-red"></span>
+                        Lalu Lintas Padat
+                    </div>
+                    
+                </div>
+                 <div class="traffic-info">
+                    <span class="traffic-info-title">TRAFFIC DATA</span>
+                    <p>
+                        Data kondisi lalu lintas disediakan oleh TomTom Traffic
+                        dan diperbarui secara berkala mengikuti ketersediaan data.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FOOTER PANEL -->
+            <div class="panel-footer">
+                <span class="footer-indicator"></span>
+                <span>Data berdasarkan observasi dan OpenStreetMap</span>
+            </div>
+
+        </aside>
+
+        <!-- MAP LABEL -->
+        <div class="map-label">
+            <span class="map-label-dot"></span>
+            INTERACTIVE TRANSIT MAP
+        </div>
+
+    </main>
+
+    <!-- LEAFLET JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- JAVASCRIPT PROYEK -->
+    <script src="script.js"></script>
+
+</body>
+</html>
