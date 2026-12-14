@@ -8,9 +8,9 @@ const map = L.map("map").setView(center, 16);
 // ==================================
 
 L.tileLayer(
-    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_5pzc_1_061daffbcaebc5f68088afbf",
+    "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5pzc_1_061daffbcaebc5f68088afbf",
     {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
         subdomains: "abcd",
         maxZoom: 20
     }
